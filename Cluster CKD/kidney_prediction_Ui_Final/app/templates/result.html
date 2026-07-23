@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center mb-4 fw-bold text-primary">📊 Kidney Disease Prediction Result</h2>
+
+<!-- Input Summary Section -->
+<div class="container mb-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="background: linear-gradient(to top right, #e8f0ff, #f9fafe);">
+        <h4 class="text-primary mb-3">📝 Input Summary</h4>
+        <div class="row g-4">
+            {% for key, value in input_data.items() %}
+            <div class="col-md-6">
+                <div class="card bg-white shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <h6 class="card-title text-secondary">{{ key.replace('_', ' ').title().replace("Sg", "Specific Gravity").replace("Al", "Albumin").replace("Su", "Sugar").replace("Bgr", "Blood Glucose Random").replace("Bu", "Blood Urea").replace("Sc", "Serum Creatinine").replace("Hemo", "Haemoglobin").replace("Pcv", "Packed Cell Volume").replace("Rc", "Red Blood Cell Count").replace("Htn", "Hypertension").replace("Bp", "Blood Pressure") }}</h6>
+                        <p class="fs-5 fw-bold text-primary">{{ value }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <h4 class="text-success">{{ result }}</h4>
+            {% if confidence %}
+            <p class="mt-2"><strong>Confidence Score:</strong> {{ confidence }}%</p>
+            {% else %}
+            <p class="text-muted">Confidence Score not available for this model.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Risk Factor Insights Section -->
+<div class="container mb-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <h4 class="text-primary mb-4">📈 Risk Factor Visual Insights</h4>
+        <div class="row g-4">
+            {% for label, (status, color, progress) in insights.items() %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center p-3" style="background-color: #f9fbff;">
+                    <h6 class="text-dark fw-semibold">{{ label }}</h6>
+
+                    {% set graph_type = loop.index % 3 %}
+                    {% if graph_type == 0 %}
+                    <!-- Progress Bar -->
+                    <div class="progress mt-3" style="height: 20px;">
+                        <div class="progress-bar {{ color }}" role="progressbar" style="width: {{ progress }}%" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">
+                            {{ progress }}%
+                        </div>
+                    </div>
+
+                    {% elif graph_type == 1 %}
+                    <!-- Donut Chart -->
+                    <canvas id="chart{{ loop.index }}" width="120" height="120" class="mx-auto mt-2"></canvas>
+
+                    {% elif graph_type == 2 %}
+                    <!-- Speedometer Placeholder (CSS/JS animation) -->
+                    <div class="mt-3 position-relative" style="height: 100px;">
+                        <div class="bg-light rounded-pill mx-auto" style="width: 100px; height: 50px; position: relative; overflow: hidden;">
+                            <div class="position-absolute start-50 translate-middle-x text-center" style="top: 10px;">
+                                <span class="fw-bold text-{{ color.split('-')[1] }}">{{ progress }}%</span>
+                            </div>
+                            <div class="position-absolute bottom-0 start-50 translate-middle-x" style="width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid #333; transform: rotate({{ progress * 1.8 - 90 }}deg); transform-origin: bottom center;"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <p class="text-muted mt-2 mb-1">Status: <strong>{{ status }}</strong></p>
+
+                    <!-- Interpretation Logic (reused block from previous) -->
+                    {% if "Blood Pressure" in label %}
+                        {% if "Very Low" in status %}<p class="text-danger small">🟥 Hypotension → Risk of dizziness, fainting, and poor kidney perfusion.</p>{% elif "Low" in status %}<p class="text-warning small">🟨 Borderline Low → May affect blood flow in some cases.</p>{% elif "Normal" in status %}<p class="text-success small">✅ Optimal → Healthy blood pressure.</p>{% elif "Hypertension Stage 1" in status %}<p class="text-warning small">🟧 Stage 1 Hypertension → Monitor pressure regularly.</p>{% elif "Hypertension Stage 2" in status %}<p class="text-danger small">🟥 Stage 2 Hypertension → High risk of kidney and heart issues.</p>{% endif %}
+
+                    {% elif "Blood Glucose" in label %}
+                        {% if "Very Low" in status %}<p class="text-danger small">🟥 Hypoglycemia → Risk of fainting and fatigue.</p>{% elif "Low" in status %}<p class="text-warning small">🟨 Slightly low sugar level → Monitor frequently.</p>{% elif "Normal" in status %}<p class="text-success small">✅ Glucose level is in normal range.</p>{% elif "High" in status %}<p class="text-warning small">🟧 Elevated → Risk of diabetes and kidney stress.</p>{% elif "Very High" in status %}<p class="text-danger small">🟥 Hyperglycemia → Seek medical advice.</p>{% endif %}
+
+                    {% elif "Haemoglobin" in label %}
+                        {% if "Severe Anemia" in status %}<p class="text-danger small">🟥 Severely low → Possible oxygen deficiency.</p>{% elif "Mild Anemia" in status %}<p class="text-warning small">🟨 Mild anemia → Monitor iron levels.</p>{% elif "Normal" in status %}<p class="text-success small">✅ Haemoglobin is within normal limits.</p>{% elif "High" in status %}<p class="text-warning small">🟨 Higher than normal → May suggest dehydration.</p>{% endif %}
+
+                    {% elif "Specific Gravity" in label %}
+                        {% if "Very Dilute" in status %}<p class="text-warning small">🟨 May indicate overhydration or renal issues.</p>{% elif "Normal" in status %}<p class="text-success small">✅ Kidney concentration ability is normal.</p>{% elif "Very Concentrated" in status %}<p class="text-warning small">🟨 Suggests dehydration or high solute load.</p>{% endif %}
+
+                    {% elif "Blood Urea" in label %}
+                        {% if "Below Normal" in status %}<p class="text-warning small">🟨 May reflect liver issues or malnutrition.</p>{% elif "Normal" in status %}<p class="text-success small">✅ Urea is within healthy range.</p>{% elif "Elevated" in status %}<p class="text-danger small">🟥 High → Could indicate impaired kidney function.</p>{% endif %}
+
+                    {% elif "Packed Cell Volume" in label %}
+                        {% if "Low" in status %}<p class="text-warning small">🟨 Low PCV → Anemia risk.</p>{% elif "Normal" in status %}<p class="text-success small">✅ Normal blood volume percentage.</p>{% elif "High" in status %}<p class="text-warning small">🟨 Possible dehydration or polycythemia.</p>{% endif %}
+
+                    {% elif "Red Blood Cell" in label %}
+                        {% if "Low" in status %}<p class="text-warning small">🟨 Low RBC → Anemia is likely.</p>{% elif "Normal" in status %}<p class="text-success small">✅ Normal RBC count.</p>{% elif "High" in status %}<p class="text-warning small">🟨 Elevated RBC → May relate to dehydration or high altitude.</p>{% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Recommendations / Action Plan (Only for CKD patients) -->
+{% if recommendations %}
+<div class="container mb-5">
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="text-primary mb-0">🩺 Personalized Care Plan — {{ recommendations.title }}</h4>
+            <span class="badge bg-danger">Follow-up recommended</span>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h6 class="fw-semibold">🍽️ Diet Recommendations</h6>
+                <ul class="small">
+                    {% for item in recommendations.diet %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="fw-semibold">⚠️ Precautions</h6>
+                <ul class="small">
+                    {% for item in recommendations.precautions %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="fw-semibold">💪 Gentle Exercises</h6>
+                <ul class="small">
+                    {% for item in recommendations.exercises %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <h6 class="fw-semibold text-danger">🚨 Symptoms Requiring Immediate Doctor Visit / ER</h6>
+                <ul class="small text-danger">
+                    {% for item in recommendations.urgent_symptoms %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-4 text-end">
+            <small class="text-muted">These are guideline suggestions — always follow your treating physician's advice.</small>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+
+<div class="text-center mb-5">
+    <a href="/predict" class="btn btn-lg btn-outline-primary shadow px-5">🔁 Predict Again</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const chartColors = {
+        'bg-success': '#28a745',
+        'bg-warning': '#ffc107',
+        'bg-danger': '#dc3545'
+    };
+
+    {% for label, (status, color, progress) in insights.items() %}
+        {% if loop.index % 3 == 1 %}
+        new Chart(document.getElementById('chart{{ loop.index }}'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Risk', 'Remaining'],
+                datasets: [{
+                    data: [{{ progress }}, {{ 100 - progress }}],
+                    backgroundColor: [chartColors['{{ color }}'], '#dee2e6'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: true }
+                }
+            }
+        });
+        {% endif %}
+    {% endfor %}
+</script>
+
+{% endblock %}

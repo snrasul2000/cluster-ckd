@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Header Section -->
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-primary">🧠 Kidney Disease Prediction System</h1>
+    <p class="fs-5 text-muted">An AI-based approach for early detection of kidney disease using medical features and machine learning models.</p>
+</div>
+
+<!-- Project Overview -->
+<div class="card shadow-lg mb-4">
+    <div class="card-body bg-light">
+        <h4 class="card-title text-dark">📌 About the Project</h4>
+        <p>
+            This project is designed to predict whether a patient is likely to have chronic kidney disease (CKD) by analyzing various medical indicators.
+            By leveraging Artificial Intelligence, the system helps medical professionals and individuals make faster, more accurate decisions.
+        </p>
+    </div>
+</div>
+
+<!-- Usefulness Section -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card text-white bg-success shadow h-100">
+            <div class="card-body">
+                <h5 class="card-title">🎯 Why Is This Project Useful?</h5>
+                <ul>
+                    <li>Early detection of kidney disease risk.</li>
+                    <li>Reduces unnecessary lab testing costs.</li>
+                    <li>Educates users about important medical indicators.</li>
+                    <li>Assists doctors with rapid preliminary analysis.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card text-white bg-warning shadow h-100">
+            <div class="card-body">
+                <h5 class="card-title">🚀 Real-world Applications</h5>
+                <ul>
+                    <li>Telemedicine health checkup platforms</li>
+                    <li>Integration into hospital decision support systems</li>
+                    <li>Health risk monitoring apps</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Applied Models Section -->
+<div class="card mb-4 shadow">
+    <div class="card-body bg-light">
+        <h4 class="card-title text-dark">🤖 Models Used</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Model</th>
+                        <th>Algorithm</th>
+                        <th>Type</th>
+                        <th>Usage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ANN</td>
+                        <td>Artificial Neural Network</td>
+                        <td>Deep Learning</td>
+                        <td>Pattern recognition & prediction</td>
+                    </tr>
+                    <tr>
+                        <td>DT</td>
+                        <td>Decision Tree</td>
+                        <td>Supervised Learning</td>
+                        <td>Rule-based classification</td>
+                    </tr>
+                    <tr>
+                        <td>KNN</td>
+                        <td>K-Nearest Neighbors</td>
+                        <td>Lazy Learner</td>
+                        <td>Distance-based classification</td>
+                    </tr>
+                    <tr>
+                        <td>LSVM</td>
+                        <td>Linear SVM</td>
+                        <td>Supervised Learning</td>
+                        <td>Hyperplane-based classification</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Implementation Details Accordion -->
+<div class="accordion mb-5 shadow" id="implementationAccordion">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                ⚙️ Implementation Steps
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#implementationAccordion">
+            <div class="accordion-body">
+                <ol>
+                    <li>📥 <strong>Data Collection</strong> – Medical features like blood glucose, hemoglobin, urea, etc.</li>
+                    <li>🧼 <strong>Preprocessing</strong> – Null value handling, encoding, scaling.</li>
+                    <li>🧠 <strong>Model Training</strong> – Models trained: ANN, DT, KNN, LSVM.</li>
+                    <li>🧪 <strong>Evaluation</strong> – Metrics used: Accuracy, Precision, Recall.</li>
+                    <li>🌐 <strong>Deployment</strong> – Integrated with a Flask-based web UI.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Creative 3D Effect Card (JavaScript Hover) -->
+<div class="text-center mt-5">
+    <div class="card shadow-lg border-0 mx-auto" style="width: 24rem; transform-style: preserve-3d;" id="hoverCard">
+        <div class="card-body text-center">
+            <h5 class="card-title">🧪 Predict Now</h5>
+            <p class="card-text">Click below to input your medical values and get your prediction instantly.</p>
+            <a href="/predict" class="btn btn-outline-primary btn-lg">Go to Prediction Page</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple 3D Hover Animation
+    const card = document.getElementById('hoverCard');
+    card.addEventListener('mousemove', (e) => {
+        const x = (window.innerWidth / 2 - e.pageX) / 25;
+        const y = (window.innerHeight / 2 - e.pageY) / 25;
+        card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+</script>
+
+{% endblock %}

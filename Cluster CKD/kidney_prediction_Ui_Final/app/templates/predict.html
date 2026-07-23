@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center mb-4 fw-bold text-primary">🔬 Enter Medical Values</h2>
+
+<div class="card shadow-lg p-4 mb-5 border-0 rounded-4" style="background: linear-gradient(145deg, #f2f6fc, #e8eef5);">
+    <form method="POST" class="row g-4">
+        <!-- Specific Gravity -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Specific Gravity (1.005–1.030)</label>
+            <input type="number" step="0.001" min="1.000" max="1.050" name="sg" class="form-control shadow-sm" placeholder="e.g., 1.020" required>
+        </div>
+
+        <!-- Albumin -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Albumin (0–5)</label>
+            <select name="al" class="form-select shadow-sm" required>
+                <option value="" disabled selected>Select</option>
+                {% for i in range(6) %}
+                <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Sugar -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Sugar (0–5)</label>
+            <select name="su" class="form-select shadow-sm" required>
+                <option value="" disabled selected>Select</option>
+                {% for i in range(6) %}
+                <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Blood Glucose -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Blood Glucose Random (mg/dL)</label>
+            <input type="number" name="bgr" class="form-control shadow-sm" placeholder="e.g., 145" required>
+        </div>
+
+        <!-- Blood Urea -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Blood Urea (mg/dL)</label>
+            <input type="number" name="bu" class="form-control shadow-sm" placeholder="e.g., 18" required>
+        </div>
+
+        <!-- Serum Creatinine -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Serum Creatinine (mg/dL)</label>
+            <input type="number" step="0.1" name="sc" class="form-control shadow-sm" placeholder="e.g., 1.1" required>
+        </div>
+
+        <!-- Haemoglobin -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Haemoglobin (g/dL)</label>
+            <input type="number" step="0.1" name="hemo" class="form-control shadow-sm" placeholder="e.g., 13.5" required>
+        </div>
+
+        <!-- Packed Cell Volume -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Packed Cell Volume (%)</label>
+            <input type="number" name="pcv" class="form-control shadow-sm" placeholder="e.g., 42" required>
+        </div>
+
+        <!-- RBC Count -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Red Blood Cell Count (million/mcL)</label>
+            <input type="number" step="0.1" name="rc" class="form-control shadow-sm" placeholder="e.g., 4.8" required>
+        </div>
+
+        <!-- Hypertension -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Hypertension</label>
+            <select name="htn" class="form-select shadow-sm" required>
+                <option value="" disabled selected>Select</option>
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <!-- Blood Pressure -->
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Blood Pressure (mm Hg)</label>
+            <input type="number" name="bp" class="form-control shadow-sm" placeholder="e.g., 130" required>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="col-12 text-center mt-4">
+            <button type="submit" class="btn btn-lg btn-primary shadow px-5">
+                🔎 Predict Kidney Disease
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
